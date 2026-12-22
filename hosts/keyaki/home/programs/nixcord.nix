@@ -143,28 +143,30 @@
       };
     };
 
+    config.plugins.sunbird = {
+      bigger-stream-preview.enable = true;
+      disable-call-idle.enable = true;
+      fakenitro.enable = true;
+      favorite-anything.enable = true;
+      message-latency.enable = true;
+      message-logger.enable = true;
+      permissions-viewer.enable = true;
+      platform-indicators.enable = true;
+      translate.enable = true;
+      valid-user.enable = true;
+      view-icons.enable = true;
+    };
+
     discord = {
-      branches = ["canary"];
-      equicord.enable = true;
-      openASAR.enable = true;
+      electron = {
+        enable = true;
+        clientMod = "equicord";
+        branches = ["canary"];
+        openASAR.enable = true;
+      };
       phoenix = {
         enable = true;
-        sunbird = {
-          enable = true;
-          config.plugins = {
-            bigger-stream-preview.enable = true;
-            disable-call-idle.enable = true;
-            fakenitro.enable = true;
-            favorite-anything.enable = true;
-            message-latency.enable = true;
-            message-logger.enable = true;
-            permissions-viewer.enable = true;
-            platform-indicators.enable = true;
-            translate.enable = true;
-            valid-user.enable = true;
-            view-icons.enable = true;
-          };
-        };
+        clientMod = "sunbird";
       };
     };
   };

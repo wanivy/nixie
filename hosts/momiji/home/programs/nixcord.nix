@@ -115,33 +115,6 @@
       };
       quickMention.enable = true;
       revealAllSpoilers.enable = true;
-      showHiddenChannels = {
-        enable = false;
-        channelStyle = 0;
-        defaultAllowedUsersAndRolesDropdownState = true;
-        hideUnreads = true;
-        showMode = 0;
-      };
-      silentTyping = {
-        enable = false;
-        alwaysEnableInActiveVoiceChat = false;
-        chatContextMenu = true;
-        chatIcon = true;
-        chatIconLeftClickAction = "channel";
-        chatIconMiddleClickAction = "settings";
-        chatIconRightClickAction = "global";
-        contextMenu = true;
-        defaultHidden = true;
-        disabledLocations = "";
-        enabledGlobally = true;
-        enabledLocations = "";
-        hideChatBoxTypingIndicators = false;
-        hideMembersListTypingIndicators = false;
-        isEnabled = true;
-        showIcon = true;
-        temporaryEnableThresholdDirectMessages = 0;
-        temporaryEnableThresholdServers = 0;
-      };
       translate = {
         enable = true;
         autoTranslate = false;
@@ -170,30 +143,30 @@
       };
     };
 
+    config.plugins.sunbird = {
+      bigger-stream-preview.enable = true;
+      disable-call-idle.enable = true;
+      fakenitro.enable = true;
+      favorite-anything.enable = true;
+      message-latency.enable = true;
+      message-logger.enable = true;
+      permissions-viewer.enable = true;
+      platform-indicators.enable = true;
+      translate.enable = true;
+      valid-user.enable = true;
+      view-icons.enable = true;
+    };
+
     discord = {
-      branches = ["canary"];
-      commandLineArgs = ["--ozone-platform=x11"];
-      equicord.enable = true;
-      krisp.enable = false;
-      openASAR.enable = true;
+      electron = {
+        enable = true;
+        clientMod = "equicord";
+        branches = ["canary"];
+        openASAR.enable = true;
+      };
       phoenix = {
         enable = true;
-        sunbird = {
-          enable = true;
-          config.plugins = {
-            bigger-stream-preview.enable = true;
-            disable-call-idle.enable = true;
-            fakenitro.enable = true;
-            favorite-anything.enable = true;
-            message-latency.enable = true;
-            message-logger.enable = true;
-            permissions-viewer.enable = true;
-            platform-indicators.enable = true;
-            translate.enable = true;
-            valid-user.enable = true;
-            view-icons.enable = true;
-          };
-        };
+        clientMod = "sunbird";
       };
     };
   };
