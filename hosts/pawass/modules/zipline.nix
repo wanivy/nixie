@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  lib,
   ...
 }: let
 in {
@@ -17,7 +16,7 @@ in {
 
   services.zipline = {
     enable = true;
-    package = pkgs.unstable.zipline;
+    package = pkgs.zipline;
     database.createLocally = true;
     environmentFiles = [config.age.secrets.zipline-env.path];
 

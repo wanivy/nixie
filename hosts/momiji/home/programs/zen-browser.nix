@@ -88,13 +88,10 @@
       UserMessaging.SkipOnboarding = true;
 
       ExtensionSettings = {
-        "{446900e4-71c2-419f-a6a7-df9c091e268b}" =
-          (installExtension "bitwarden-password-manager")
-          // {
-            default_area = "navbar";
-          };
+        "chatterino-plus@eblo.id" = installExtension "chatterino-plus";
         "gdpr@cavi.au.dk" = installExtension "consent-o-matic";
         "jid1-BoFifL9Vbdl2zQ@jetpack" = installExtension "decentraleyes";
+        "browser@keyguard.dev" = installExtension "keyguard";
         "{cb31ec5d-c49a-4e5a-b240-16c767444f62}" = installExtension "indie-wiki-buddy";
         "jid1-MnnxcxisBPnSXQ@jetpack" = installExtension "privacy-badger17";
         "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" = installExtension "return-youtube-dislikes";
