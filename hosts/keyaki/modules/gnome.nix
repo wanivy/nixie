@@ -44,6 +44,10 @@
 
   programs = {
     dconf.enable = true;
+    nautilus-open-any-terminal = {
+      enable = true;
+      terminal = "ghostty";
+    };
   };
 
   environment = {
