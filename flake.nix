@@ -38,11 +38,9 @@
 
     freesm = {
       url = "github:freesmteam/freesmlauncher";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     freshgram = {
-      url = "git+https://relay.ngit.dev/npub18eectrgnhcmmp6e0ec6sp3scf4mvs8nh4vk9pxq5hhsuej9y7qrsrv9dm4/freshgram-flake.git?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:ArisoN-ext/freshGram-nix";
     };
     nixcord = {
       url = "github:4evy/nixcord";

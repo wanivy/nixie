@@ -32,7 +32,7 @@
       claude-code
       codex
       ente-auth
-      (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.freshgram-latest)
+      (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.default)
       keyguard
       krita
       mangohud

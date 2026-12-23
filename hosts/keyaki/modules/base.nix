@@ -14,11 +14,16 @@
 
   nix = {
     settings = {
-      trusted-users = ["tvrz"];
-
       max-jobs = 2;
       cores = 4;
       auto-optimise-store = true;
+
+      trusted-users = ["tvrz"];
+
+      extra-substituters = ["https://freesmlauncher.cachix.org"];
+      extra-trusted-public-keys = [
+        "freesmlauncher.cachix.org-1:hX0BqSt13djXVbhagJ6toEEBA15xxZPWwKGpYksuiQ0="
+      ];
 
       min-free = 3 * 1024 * 1024 * 1024;
       max-free = 8 * 1024 * 1024 * 1024;
