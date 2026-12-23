@@ -29,16 +29,17 @@
     packages = with pkgs; [
       agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       audacity
+      blockbench
       claude-code
       codex
       ente-auth
+      gradia
       (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.default)
       keyguard
       krita
       mangohud
       rustdesk-flutter
       scrcpy
-      blockbench
       pkgs.localPackages.clientside.truckersmp-cli
     ];
     file.".local/share/Steam/package/beta".text = "publicbeta";

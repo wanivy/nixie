@@ -48,5 +48,13 @@
       xkb-options = ["grp:alt_shift_toggle"];
     };
     "org/gnome/settings-daemon/plugins/media-keys".mic-mute = ["Pause"];
+    "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
+      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gradia/"
+    ];
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gradia" = {
+      name = "Gradia";
+      command = "${pkgs.gradia}/bin/gradia --screenshot=INTERACTIVE";
+      binding = "<Super><Shift>s";
+    };
   };
 }
