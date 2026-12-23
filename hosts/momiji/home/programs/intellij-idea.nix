@@ -9,7 +9,7 @@
     url = "https://plugins.jetbrains.com/files/8327/1196534/Minecraft_Development-2026.2-1.9.0.zip";
     hash = "sha256-2Wq/lTnkoPIktUJlkGXcpAbWrsis7BML+swchGEAvaE=";
   };
-  idea = pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea [
+  idea = pkgs.jetbrains.plugins.addPlugins pkgs.intellij-idea [
     catppuccin
     minecraft-development
   ];
