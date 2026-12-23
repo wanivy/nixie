@@ -6,13 +6,14 @@
 }: {
   imports = [
     ./programs/easyeffects.nix
+    ./programs/freesm.nix
     ./programs/git.nix
     ./programs/ghostty.nix
     ./programs/gnome.nix
     ./programs/helium-browser.nix
     ./programs/intellij-idea.nix
+    ./programs/java.nix
     ./programs/libreoffice.nix
-    ./programs/minecraft.nix
     ./programs/nixcord.nix
     ./programs/sober.nix
     ./programs/spicetify.nix
