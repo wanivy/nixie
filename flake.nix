@@ -163,10 +163,10 @@
       };
 
       icho = mkNixosSystem {
-        nixpkgsSource = nixpkgs-stable;
+        nixpkgsSource = nixpkgs;
         system = hostSystems.icho;
         specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs-stable;};
+          inputs = inputs // {nixpkgs = nixpkgs;};
         };
         modules = [
           inputs.agenix.nixosModules.default
@@ -176,10 +176,10 @@
       };
 
       pawass = mkNixosSystem {
-        nixpkgsSource = nixpkgs-stable;
+        nixpkgsSource = nixpkgs;
         system = hostSystems.pawass;
         specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs-stable;};
+          inputs = inputs // {nixpkgs = nixpkgs;};
         };
         modules = [
           inputs.agenix.nixosModules.default
