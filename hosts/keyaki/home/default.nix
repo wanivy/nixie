@@ -25,6 +25,7 @@
       blockbench
       codex
       godot
+      gradia
       (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.default)
       rustdesk-flutter
       krita

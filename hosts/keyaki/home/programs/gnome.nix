@@ -37,6 +37,19 @@
       ];
       xkb-options = ["grp:alt_shift_toggle"];
     };
+    "org/gnome/shell/keybindings" = {
+      show-screenshot-ui = [];
+      screenshot = [];
+      screenshot-window = [];
+    };
     "org/gnome/settings-daemon/plugins/media-keys".mic-mute = ["F10"];
+    "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
+      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gradia/"
+    ];
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gradia" = {
+      name = "Gradia";
+      command = "${pkgs.gradia}/bin/gradia --screenshot=INTERACTIVE";
+      binding = "Print";
+    };
   };
 }
