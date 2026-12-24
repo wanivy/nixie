@@ -1,15 +1,19 @@
-{pkgs, ...}: {
+{
+  freshgram,
+  pkgs,
+  ...
+}: {
   imports = [
     ./programs/easyeffects.nix
+    ./programs/ghostty.nix
     ./programs/git.nix
+    ./programs/gnome.nix
     ./programs/libreoffice.nix
     ./programs/minecraft.nix
     ./programs/nixcord.nix
     ./programs/sober.nix
     ./programs/spicetify.nix
     ./programs/vscode.nix
-    ./programs/gnome.nix
-    ./programs/ghostty.nix
     ./programs/zen-browser.nix
   ];
 
@@ -18,13 +22,13 @@
     homeDirectory = "/home/tvrz";
     stateVersion = "26.05";
     packages = with pkgs; [
-      ayugram-desktop
+      blockbench
       codex
       godot
+      (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.default)
       rustdesk-flutter
-      scrcpy
-      blockbench
       krita
+      scrcpy
     ];
     file.".local/state/MangoHud/.keep".text = "";
   };

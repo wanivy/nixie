@@ -26,7 +26,7 @@
       extra-substituters = [
         "https://freesmlauncher.cachix.org"
         "https://freshgram-nix.cachix.org"
-        ];
+      ];
       extra-trusted-public-keys = [
         "freesmlauncher.cachix.org-1:hX0BqSt13djXVbhagJ6toEEBA15xxZPWwKGpYksuiQ0="
         "freshgram-nix.cachix.org-1:ecq4K1oaPvsfhbdVsaU8lp6jpCzGID3obEWF2wpfqZE="

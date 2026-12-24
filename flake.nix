@@ -155,7 +155,7 @@
                 inputs.nixcord.homeModules.nixcord
               ];
               extraSpecialArgs = {
-                inherit (inputs) freesm spicetify;
+                inherit (inputs) freesm freshgram spicetify;
               };
             };
           }
