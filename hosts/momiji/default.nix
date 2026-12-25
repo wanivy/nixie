@@ -13,7 +13,6 @@
     ./modules/gaming.nix
     ./modules/bettbox.nix
     ./modules/localsend.nix
-    # ./modules/womic.nix
     ./modules/openrgb.nix
     ./modules/sober.nix
     ./modules/transmission.nix
