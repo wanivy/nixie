@@ -38,6 +38,7 @@
       (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.default)
       keyguard
       krita
+      lunar-client
       mangohud
       rustdesk-flutter
       scrcpy
