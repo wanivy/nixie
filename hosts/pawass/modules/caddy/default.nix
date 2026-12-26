@@ -103,4 +103,9 @@ in {
     AmbientCapabilities = ["CAP_NET_BIND_SERVICE"];
     CapabilityBoundingSet = ["CAP_NET_BIND_SERVICE"];
   };
+
+  systemd.services.caddy = {
+    wants = ["phpfpm-website.service"];
+    after = ["phpfpm-website.service"];
+  };
 }

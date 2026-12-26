@@ -101,11 +101,25 @@ in {
     "L+ /opt/alpine/html/_ntwk-pub-index.php - - - - ${pubIndexScript}"
   ];
 
-  systemd.services.phpfpm-website.preStart = ''
-    if [ -d ${documentRoot}/ntwk/pub ]; then
-      ${pkgs.findutils}/bin/find ${documentRoot}/ntwk/pub \( -type d -o -type f \) -exec ${pkgs.coreutils}/bin/chgrp caddy {} +
-      ${pkgs.findutils}/bin/find ${documentRoot}/ntwk/pub -type d -exec ${pkgs.coreutils}/bin/chmod g+rwx {} +
-      ${pkgs.findutils}/bin/find ${documentRoot}/ntwk/pub -type f -exec ${pkgs.coreutils}/bin/chmod g+rw {} +
-    fi
-  '';
+  systemd.services.pawass-web-permissions = {
+    description = "Set write permissions for website uploads";
+    wantedBy = ["multi-user.target"];
+    before = ["phpfpm-website.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      if [ -d ${documentRoot}/ntwk/pub ]; then
+        ${pkgs.findutils}/bin/find ${documentRoot}/ntwk/pub \( -type d -o -type f \) -exec ${pkgs.coreutils}/bin/chgrp caddy {} +
+        ${pkgs.findutils}/bin/find ${documentRoot}/ntwk/pub -type d -exec ${pkgs.coreutils}/bin/chmod g+rwx {} +
+        ${pkgs.findutils}/bin/find ${documentRoot}/ntwk/pub -type f -exec ${pkgs.coreutils}/bin/chmod g+rw {} +
+      fi
+    '';
+  };
+
+  systemd.services.phpfpm-website = {
+    requires = ["pawass-web-permissions.service"];
+    after = ["pawass-web-permissions.service"];
+  };
 }
