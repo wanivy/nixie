@@ -7,29 +7,33 @@
       "8.8.8.8"
     ];
     extraHosts = ''
-      87.120.186.222 wcf.taiwan1989.xyz pawass
+      145.79.141.177 jaber.taiwan1989.xyz pawass
     '';
 
     firewall = {
       enable = true;
       allowedTCPPorts = [80 443];
       allowedUDPPorts = [443];
-      trustedInterfaces = ["docker0"];
     };
-    nat.enable = true;
   };
 
   systemd.network = {
     enable = true;
 
-    networks."10-ens3" = {
-      matchConfig.Name = "ens3";
+    networks."10-ens18" = {
+      matchConfig.Name = "ens18";
       linkConfig.RequiredForOnline = "routable";
-      address = ["87.120.186.222/32"];
+      address = [
+        "145.79.141.177/24"
+        "2a07:54c1:c000:2137:145:79:141:177/44"
+      ];
       routes = [
         {
-          Gateway = "10.0.0.1";
-          GatewayOnLink = true;
+          Gateway = "145.79.141.1";
+        }
+        {
+          Destination = "::/0";
+          Gateway = "2a07:54c1:c000::1";
         }
       ];
       networkConfig = {

@@ -6,7 +6,7 @@ in {
     ./networking.nix
     ./modules/zipline.nix
     ./modules/caddy
-    ./modules/docker.nix
+    ./modules/web.nix
   ];
 
   boot.loader = {
@@ -23,12 +23,13 @@ in {
 
   i18n.defaultLocale = "C.UTF-8";
 
-  users.users.root.extraGroups = ["docker"];
   users = {
     mutableUsers = false;
     users.root = {
       hashedPassword = "$y$j9T$.8090qVZPCnP4lMpHrYvI/$ky3wRK0oBS2j.6VoCBwxJEvHcM6WxCZ.vlijy.IslU3";
-      openssh.authorizedKeys.keys = [keys.yanville];
+      openssh.authorizedKeys.keys = [
+        keys.yanville
+      ];
       shell = pkgs.zsh;
     };
   };
@@ -48,21 +49,6 @@ in {
     };
   };
 
-  services.resolved.settings.Resolve = {
-    DNSStubListenerExtra = "172.17.0.1";
-  };
-
-  virtualisation.docker = {
-    enable = true;
-    daemon.settings = {
-      registry-mirrors = [
-        "https://docker.m.daocloud.io"
-        "https://dockerproxy.com"
-        "https://mirror.baidubce.com"
-      ];
-      dns = ["172.17.0.1"];
-    };
-  };
   services.qemuGuest.enable = true;
   services.fstrim.enable = true;
 

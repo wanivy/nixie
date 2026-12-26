@@ -1,4 +1,74 @@
-{...}: {
+{config, ...}: let
+  website = ''
+    root * /opt/alpine/html
+    request_body {
+      max_size 64MB
+    }
+
+    header X-Frame-Options ""
+    header Content-Security-Policy "frame-ancestors *;"
+    header Access-Control-Allow-Origin *
+    header Access-Control-Allow-Methods "GET, POST, OPTIONS"
+
+    @html {
+      path *.html *.htm /
+    }
+    header @html {
+      Cache-Control "no-cache, no-store, must-revalidate"
+      Pragma "no-cache"
+      Expires "0"
+    }
+
+    @static {
+      path *.png *.jpg *.jpeg *.gif *.ico
+    }
+    header @static {
+      Cache-Control "public, max-age=86400"
+    }
+
+    @fonts {
+      path *.woff *.woff2 *.ttf *.eot *.svg
+    }
+    header @fonts {
+      Cache-Control "public, max-age=604800"
+    }
+
+    @phpFiles path *.php
+
+    @pubDirectories path_regexp pubDirectories ^/(?:[^/]+/)*ntwk/pub/(?:(.+)/)?$
+    handle @pubDirectories {
+      rewrite * /_ntwk-pub-index.php?path={re.pubDirectories.1}
+      php_fastcgi unix//run/phpfpm/website.sock
+    }
+
+    @pubIndexHelper path /_ntwk-pub-index.php
+    handle @pubIndexHelper {
+      respond 404
+    }
+
+    handle {
+      try_files {path} {path}.html {path}.htm
+      php_fastcgi @phpFiles unix//run/phpfpm/website.sock {
+        try_files {path} =404
+      }
+      file_server {
+        index index.html index.htm
+      }
+    }
+
+    handle_errors {
+      @notFound expression {http.error.status_code} == 404
+      rewrite @notFound /404.htm
+      file_server {
+        index index.html index.htm
+      }
+    }
+
+    log {
+      output file /var/log/caddy/taiwan1989_access.log
+    }
+  '';
+in {
   services.caddy = {
     enable = true;
     globalConfig = ''
@@ -9,109 +79,9 @@
     '';
 
     virtualHosts = {
-      "www.taiwan1989.xyz".extraConfig = ''
-        header {
-          X-Frame-Options "SAMEORIGIN"
-          Content-Security-Policy "frame-ancestors 'self'"
-          -Server
-        }
-
-        handle_path /upload* {
-          reverse_proxy 172.17.0.1:8081 {
-            header_up Host {host}
-            header_up X-Real-IP {remote_host}
-          }
-          request_body {
-            max_size 750MB
-          }
-        }
-
-        handle {
-          reverse_proxy 127.0.0.1:9099 {
-            header_up Host {host}
-            header_up X-Real-IP {remote_host}
-          }
-        }
-
-        @html {
-          path *.html *.htm /
-        }
-        header @html {
-          Cache-Control "no-cache, no-store, must-revalidate"
-          Pragma "no-cache"
-          Expires "0"
-        }
-
-        @static {
-          path *.png *.jpg *.jpeg *.gif *.ico
-        }
-        header @static {
-          Cache-Control "public, max-age=86400"
-        }
-
-        @fonts {
-          path *.woff *.woff2 *.ttf *.eot *.svg
-        }
-        header @fonts {
-          Cache-Control "public, max-age=604800"
-        }
-
-        log {
-          output file /var/log/caddy/taiwan1989_access.log
-        }
-      '';
-      "wcf.taiwan1989.xyz".extraConfig = ''
-        header {
-          X-Frame-Options "SAMEORIGIN"
-          Content-Security-Policy "frame-ancestors 'self'"
-          -Server
-        }
-
-        handle_path /upload* {
-          reverse_proxy 172.17.0.1:8081 {
-            header_up Host {host}
-            header_up X-Real-IP {remote_host}
-          }
-          request_body {
-            max_size 750MB
-          }
-        }
-
-        handle {
-          reverse_proxy 127.0.0.1:9099 {
-            header_up Host {host}
-            header_up X-Real-IP {remote_host}
-          }
-        }
-
-        @html {
-          path *.html *.htm /
-        }
-        header @html {
-          Cache-Control "no-cache, no-store, must-revalidate"
-          Pragma "no-cache"
-          Expires "0"
-        }
-
-        @static {
-          path *.png *.jpg *.jpeg *.gif *.ico
-        }
-        header @static {
-          Cache-Control "public, max-age=86400"
-        }
-
-        @fonts {
-          path *.woff *.woff2 *.ttf *.eot *.svg
-        }
-        header @fonts {
-          Cache-Control "public, max-age=604800"
-        }
-
-        log {
-          output file /var/log/caddy/wcf_taiwan1989_access.log
-        }
-      '';
-
+      "taiwan1989.xyz".extraConfig = website;
+      "www.taiwan1989.xyz".extraConfig = website;
+      "wcf.taiwan1989.xyz".extraConfig = website;
       "elimy.taiwan1989.xyz".extraConfig = ''
         handle {
           reverse_proxy 127.0.0.1:3000 {

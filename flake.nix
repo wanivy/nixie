@@ -27,10 +27,6 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    arion = {
-      url = "github:hercules-ci/arion";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     mpc-bot = {
       url = "git+ssh://git@github.com/TVRZdev/MPC-bot.git?ref=mpc-bot-golang";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -183,7 +179,6 @@
         };
         modules = [
           inputs.agenix.nixosModules.default
-          inputs.arion.nixosModules.arion
           ./hosts/pawass
         ];
       };
