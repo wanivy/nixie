@@ -1,10 +1,9 @@
 {
-  description = "NixOS configurations for momiji, keyaki, icho and pawass";
+  description = "NixOS configurations for momiji, icho and pawass";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
-    nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
     bootvine = {
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -73,7 +72,6 @@
   }: let
     hostSystems = {
       momiji = "x86_64-linux";
-      keyaki = "x86_64-linux";
       icho = "x86_64-linux";
       pawass = "x86_64-linux";
     };
@@ -129,32 +127,6 @@
               ];
               extraSpecialArgs = {
                 inherit (inputs) agenix freesm freshgram spicetify;
-              };
-            };
-          }
-        ];
-      };
-
-      keyaki = mkNixosSystem {
-        nixpkgsSource = nixpkgs;
-        system = hostSystems.keyaki;
-        specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs;};
-        };
-        modules = [
-          inputs.home-manager.nixosModules.home-manager
-          inputs.nix-flatpak.nixosModules.nix-flatpak
-          inputs.bootvine.nixosModules.default
-          ./hosts/keyaki
-          {
-            home-manager = {
-              sharedModules = [
-                inputs.zen-browser.homeModules.beta
-                inputs.spicetify.homeManagerModules.spicetify
-                inputs.nixcord.homeModules.nixcord
-              ];
-              extraSpecialArgs = {
-                inherit (inputs) freesm freshgram spicetify;
               };
             };
           }
