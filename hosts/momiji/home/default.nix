@@ -15,7 +15,6 @@
     ./programs/java.nix
     ./programs/libreoffice.nix
     ./programs/nixcord.nix
-    ./programs/sober.nix
     ./programs/spicetify.nix
     ./programs/thunderbird.nix
     ./programs/vscode.nix

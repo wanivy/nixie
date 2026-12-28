@@ -14,7 +14,6 @@
     ./modules/bettbox.nix
     ./modules/localsend.nix
     ./modules/openrgb.nix
-    ./modules/sober.nix
     ./modules/transmission.nix
   ];
 

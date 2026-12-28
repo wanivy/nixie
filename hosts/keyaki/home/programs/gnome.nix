@@ -28,6 +28,7 @@
       accent-color = "pink";
       color-scheme = "prefer-dark";
     };
+    "org/gnome/desktop/session".idle-delay = lib.hm.gvariant.mkUint32 0;
     "org/gnome/desktop/peripherals/mouse".accel-profile = "flat";
     "org/gnome/desktop/wm/preferences".button-layout = ":minimize,maximize,close";
     "org/gnome/desktop/input-sources" = {
@@ -50,6 +51,13 @@
       name = "Gradia";
       command = "${pkgs.gradia}/bin/gradia --screenshot=INTERACTIVE";
       binding = "Print";
+    };
+    "org/gnome/settings-daemon/plugins/power" = {
+      idle-dim = false;
+      sleep-inactive-ac-timeout = 1800;
+      sleep-inactive-ac-type = "suspend";
+      sleep-inactive-battery-timeout = 1800;
+      sleep-inactive-battery-type = "suspend";
     };
   };
 }

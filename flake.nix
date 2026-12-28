@@ -112,7 +112,6 @@
         };
         modules = [
           inputs.home-manager.nixosModules.home-manager
-          inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.bootvine.nixosModules.default
           inputs.lanzaboote.nixosModules.lanzaboote
           ./hosts/momiji
