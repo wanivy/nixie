@@ -3,5 +3,4 @@
   tvrz = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEeTB+PkqGdH+qMxG/c/i3AFzDiZEqOvSQFNga32U/5h TVRZdev@gmail.com";
 
   icho = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMupEypgeJYGykM76LS3Ce0kB5xc3NTUWetwzOo9l3lN host@icho";
-  pawass = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL1kWoc0d9PMDd6Ri92Cv/Ok7Gu1YiFBmsuTVP5EDkDm host@pawass";
 }

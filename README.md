@@ -6,7 +6,6 @@
 | --- | --- |
 | `momiji` | my desktop and gaming workstation |
 | `icho 🇵🇱` | VPS in Poland |
-| `pawass 🇩🇪` | VPS belonging to [@NeMarkAdderly](https://github.com/NeMarkAdderly), also hosted on play2go.cloud |
 | `sugi` | example meta-config |
 
 #

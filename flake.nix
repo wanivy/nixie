@@ -1,5 +1,5 @@
 {
-  description = "NixOS configurations for momiji, icho and pawass";
+  description = "NixOS configurations for momiji and icho";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -24,10 +24,6 @@
     };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    arion = {
-      url = "github:hercules-ci/arion";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mpc-bot = {
@@ -73,7 +69,6 @@
     hostSystems = {
       momiji = "x86_64-linux";
       icho = "x86_64-linux";
-      pawass = "x86_64-linux";
     };
     supportedSystems = nixpkgs.lib.unique (builtins.attrValues hostSystems);
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
@@ -146,18 +141,6 @@
         ];
       };
 
-      pawass = mkNixosSystem {
-        nixpkgsSource = nixpkgs;
-        system = hostSystems.pawass;
-        specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs;};
-        };
-        modules = [
-          inputs.agenix.nixosModules.default
-          inputs.arion.nixosModules.arion
-          ./hosts/pawass
-        ];
-      };
     };
 
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
