@@ -13,7 +13,7 @@
   libayatana-appindicator,
 }: let
   pname = "bettbox";
-  version = "1.20.4";
+  version = "1.20.6";
   getcap = writeShellScript "bettbox-getcap" ''
     if [ "$#" -eq 1 ]; then
       target="$(${coreutils}/bin/readlink -f -- "$1")"
@@ -47,7 +47,7 @@ in
 
     src = fetchurl {
       url = "https://github.com/appshubcc/Bettbox/releases/download/v${version}/Bettbox-${version}-linux-amd64.deb";
-      hash = "sha256-q1YHEEg0bp32k6DTtwRM6ToSCn1y+KYafAqEHv6qxjw=";
+      hash = "sha256-T8xhhGuCDFxeQYMLIE9wAf/lAobuGnbmOcepizWNOKI=";
     };
 
     nativeBuildInputs = [dpkg autoPatchelfHook makeWrapper];
