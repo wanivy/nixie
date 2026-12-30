@@ -5,9 +5,12 @@
 }: let
   java21 = pkgs.javaPackages.compiler.temurin-bin.jdk-21;
   java25 = pkgs.javaPackages.compiler.temurin-bin.jdk-25;
+  jdks = [java21 java25];
+  jvmPack = freesm.packages.${pkgs.stdenv.hostPlatform.system}.jvmPack;
   freesmLauncher =
     (freesm.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher.override {
-      jdks = [java21 java25];
+      jvmPack = jvmPack // {openjdk = jdks;};
+      inherit jdks;
     }).overrideAttrs (old: {
       qtWrapperArgs =
         (old.qtWrapperArgs or [])
