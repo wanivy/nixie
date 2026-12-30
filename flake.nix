@@ -3,17 +3,15 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+
     bootvine = {
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,12 +29,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    freesm = {
-      url = "github:freesmteam/freesmlauncher";
-    };
-    freshgram = {
-      url = "github:ArisoN-ext/freshGram-nix";
-    };
+    freesm.url = "github:freesmteam/freesmlauncher";
+    freshgram.url = "github:ArisoN-ext/freshGram-nix";
     nixcord = {
       url = "github:4evy/nixcord";
       inputs.nixpkgs-packages.follows = "nixpkgs";
@@ -61,24 +55,7 @@
     };
   };
 
-  outputs = inputs @ {
-    nixpkgs,
-    nixpkgs-stable,
-    ...
-  }: let
-    hostSystems = {
-      momiji = "x86_64-linux";
-      icho = "x86_64-linux";
-    };
-    supportedSystems = nixpkgs.lib.unique (builtins.attrValues hostSystems);
-    forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
-
-    unstableOverlay = final: _prev: {
-      unstable = import nixpkgs {
-        system = final.stdenv.hostPlatform.system;
-        config.allowUnfree = true;
-      };
-    };
+  outputs = inputs @ {nixpkgs, ...}: let
     localPackagesOverlay = final: _prev: {
       localPackages = import ./packages {pkgs = final;};
     };
@@ -86,63 +63,25 @@
     commonModules = [
       inputs.disko.nixosModules.disko
       ./modules/common.nix
-      {nixpkgs.overlays = [unstableOverlay localPackagesOverlay];}
+      {nixpkgs.overlays = [localPackagesOverlay];}
     ];
 
-    mkNixosSystem = {
-      modules,
-      nixpkgsSource ? nixpkgs,
-      specialArgs ? {},
-      system,
-    }:
-      nixpkgsSource.lib.nixosSystem {
-        inherit specialArgs system;
-        modules = commonModules ++ modules;
-      };
-  in {
-    nixosConfigurations = {
-      momiji = mkNixosSystem {
-        nixpkgsSource = nixpkgs;
-        system = hostSystems.momiji;
-        specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs;};
-        };
-        modules = [
-          inputs.home-manager.nixosModules.home-manager
-          inputs.bootvine.nixosModules.default
-          inputs.lanzaboote.nixosModules.lanzaboote
-          ./hosts/momiji
-          {
-            home-manager = {
-              sharedModules = [
-                inputs.zen-browser.homeModules.beta
-                inputs.spicetify.homeManagerModules.spicetify
-                inputs.nixcord.homeModules.nixcord
-                inputs.helium-browser.homeModules.default
-              ];
-              extraSpecialArgs = {
-                inherit (inputs) agenix freesm freshgram spicetify;
-              };
-            };
-          }
-        ];
+    mkHost = host:
+      nixpkgs.lib.nixosSystem {
+        system = host.system;
+        specialArgs = {inherit inputs;};
+        modules = commonModules ++ host.modules;
       };
 
-      icho = mkNixosSystem {
-        nixpkgsSource = nixpkgs;
-        system = hostSystems.icho;
-        specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs;};
-        };
-        modules = [
-          inputs.agenix.nixosModules.default
-          inputs.mpc-bot.nixosModules.default
-          ./hosts/icho
-        ];
-      };
-
+    hosts = {
+      momiji = import ./hosts/momiji/host.nix {inherit inputs;};
+      icho = import ./hosts/icho/host.nix {inherit inputs;};
     };
+  in {
+    nixosConfigurations = nixpkgs.lib.mapAttrs (_: mkHost) hosts;
 
-    formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
+    formatter = nixpkgs.lib.genAttrs (nixpkgs.lib.unique (builtins.attrValues (nixpkgs.lib.mapAttrs (_: host: host.system) hosts))) (
+      system: nixpkgs.legacyPackages.${system}.alejandra
+    );
   };
 }
