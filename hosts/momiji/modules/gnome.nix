@@ -46,6 +46,19 @@
 
   environment = {
     sessionVariables.NAUTILUS_4_EXTENSION_DIR = lib.mkForce "/run/current-system/sw/lib/nautilus/extensions-4";
+
+    gnome.excludePackages = with pkgs; [
+      epiphany
+      gnome-builder
+      gnome-calendar
+      gnome-characters
+      gnome-clocks
+      gnome-contacts
+      gnome-maps
+      gnome-music
+      gnome-tour
+      gnome-weather
+    ];
   };
 
   fonts = {
@@ -63,10 +76,17 @@
     };
   };
 
-  environment.systemPackages = with pkgs.gnomeExtensions; [
+  environment.systemPackages = with pkgs; [
+    bibata-cursors
+  ] ++ (with pkgs.gnomeExtensions; [
     appindicator
     blur-my-shell
     copyous
+    dash-to-dock
     emoji-copy
-  ];
+    just-perfection
+    sanket
+    user-themes
+    vitals
+  ]);
 }

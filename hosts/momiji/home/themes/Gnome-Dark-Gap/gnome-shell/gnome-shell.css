@@ -1,0 +1,11 @@
+@import url("resource:///org/gnome/shell/theme/gnome-shell-dark.css");
+
+#panel {
+  margin: 6px;
+  padding: 0 !important;
+  border-radius: 9999px;
+}
+
+#dashtodockContainer.bottom #dash .dash-background {
+  margin-bottom: 6px !important;
+}
