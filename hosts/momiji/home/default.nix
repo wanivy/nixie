@@ -39,6 +39,7 @@
       krita
       lunar-client
       mangohud
+      opencode
       rustdesk-flutter
       scrcpy
       pkgs.localPackages.clientside.truckersmp-cli
