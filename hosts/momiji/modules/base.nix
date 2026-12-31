@@ -57,6 +57,7 @@
 
   programs = {
     mtr.enable = true;
+    nix-ld.enable = true;
     nh = {
       enable = true;
       flake = "/home/yanville/nixos";
