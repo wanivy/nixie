@@ -1,7 +1,7 @@
 let
   keys = import ./hosts/keys.nix;
   recipients = {
-    icho = [keys.icho keys.yanville keys.tvrz];
+    icho = [keys.icho keys.yanville];
   };
 in {
   # --- Icho ---

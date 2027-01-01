@@ -35,7 +35,6 @@ in {
     isNormalUser = true;
     extraGroups = ["wheel"];
     shell = pkgs.zsh;
-    openssh.authorizedKeys.keys = [keys.tvrz];
   };
 
   programs.zsh.enable = true;
