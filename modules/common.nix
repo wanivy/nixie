@@ -77,21 +77,29 @@
 
   nixpkgs.config.allowUnfree = lib.mkDefault true;
 
-  programs.zsh = {
-    autosuggestions.enable = true;
-    ohMyZsh = {
-      enable = lib.mkDefault config.programs.zsh.enable;
-      plugins = ["git"];
+  programs = {
+    fzf = {
+      fuzzyCompletion = true;
+      keybindings = true;
     };
-    shellAliases = {
-      egrep = "rg --color=auto --smart-case";
-      fgrep = "rg --color=auto --smart-case --fixed-strings";
-      grep = "rg --color=auto --smart-case";
-      ll = "eza --icons=auto --group-directories-first -lah --git";
-      ls = "eza --icons=auto --group-directories-first";
-      z = "cd";
+
+    zoxide.enable = true;
+
+    zsh = {
+      autosuggestions.enable = true;
+      ohMyZsh = {
+        enable = lib.mkDefault config.programs.zsh.enable;
+        plugins = ["git"];
+      };
+      shellAliases = {
+        egrep = "rg --color=auto --smart-case";
+        fgrep = "rg --color=auto --smart-case --fixed-strings";
+        grep = "rg --color=auto --smart-case";
+        ll = "eza --icons=auto --group-directories-first -lah --git";
+        ls = "eza --icons=auto --group-directories-first";
+      };
+      syntaxHighlighting.enable = true;
     };
-    syntaxHighlighting.enable = true;
   };
 
   time.timeZone = lib.mkDefault "UTC";
