@@ -31,20 +31,9 @@ in {
     openssh.authorizedKeys.keys = [keys.yanville];
   };
 
-  users.users.tvrz = {
-    isNormalUser = true;
-    extraGroups = ["wheel"];
-    shell = pkgs.zsh;
-  };
-
   programs.zsh.enable = true;
 
-  programs.zsh.ohMyZsh = {
-    theme = "clean";
-    preLoaded = ''
-      [[ $USER == tvrz ]] && ZSH_THEME="bira"
-    '';
-  };
+  programs.zsh.ohMyZsh.theme = "clean";
 
   security.sudo.wheelNeedsPassword = false;
 
