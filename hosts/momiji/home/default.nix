@@ -16,6 +16,7 @@
     ./programs/libreoffice.nix
     ./programs/nixcord.nix
     ./programs/spicetify.nix
+    ./programs/ssh.nix
     ./programs/thunderbird.nix
     ./programs/vscode.nix
     ./programs/zen-browser.nix

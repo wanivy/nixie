@@ -26,7 +26,7 @@
   programs.zsh.interactiveShellInit = ''
     if [[ $USER == yanville ]]; then
       secret() (EDITOR="''${EDITOR:-nano}" agenix -e "$1" -i "$2")
-      alias deploy-icho="NH_SSHOPTS='-4 -F /dev/null -i /home/yanville/.ssh/id_ed25519 -o IdentitiesOnly=yes' nh os switch path:/home/yanville/nixos --hostname icho --target-host yanville@icho.wanivy.com --elevation-strategy passwordless --ask"
+      alias deploy-icho="nh os switch path:/home/yanville/nixos --hostname icho --target-host icho --elevation-strategy passwordless --ask"
     fi
   '';
 

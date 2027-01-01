@@ -18,7 +18,6 @@ in {
       signByDefault = true;
     };
     settings = {
-      core.sshCommand = "ssh -F /dev/null -i ${config.home.homeDirectory}/.ssh/id_ed25519 -o AddKeysToAgent=yes -o IdentitiesOnly=yes";
       user = {
         name = "wanivy";
         inherit email;
