@@ -13,6 +13,7 @@
       else btop
     )
     curl
+    dix
     dnsutils
     eza
     ethtool
