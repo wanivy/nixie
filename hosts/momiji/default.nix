@@ -14,7 +14,6 @@
     ./modules/bettbox.nix
     ./modules/localsend.nix
     ./modules/openrgb.nix
-    ./modules/transmission.nix
   ];
 
   networking.hostName = "momiji";
