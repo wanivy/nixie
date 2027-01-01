@@ -10,7 +10,7 @@
     ./modules/peripherals.nix
     ./modules/obs.nix
     ./modules/users.nix
-    ./modules/gaming.nix
+    ./modules/steam.nix
     ./modules/bettbox.nix
     ./modules/localsend.nix
     ./modules/openrgb.nix

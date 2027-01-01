@@ -6,7 +6,10 @@
     };
     steam = {
       enable = true;
-      extraCompatPackages = [pkgs.proton-ge-bin];
+      extraCompatPackages = with pkgs; [
+        proton-ge-bin
+        proton-cachyos-bin
+      ];
       package = pkgs.steam.override {
         extraLibraries = packages: [
           packages.gamemode.lib
@@ -17,4 +20,9 @@
     gamemode.enable = true;
   };
   users.users.yanville.extraGroups = ["gamemode"];
+
+  environment.systemPackages = with pkgs; [
+    protontricks
+    winetricks
+  ];
 }
