@@ -4,23 +4,28 @@
     openFirewall = false;
     mutableSettings = true;
     settings = {
-      http.address = "127.0.0.1:3000";
+      http = {
+        address = "127.0.0.1:3000";
+        doh.insecure_enabled = true;
+      };
       dns = {
         bind_hosts = ["0.0.0.0"];
         port = 5353;
         upstream_dns = [
-          "https://1.1.1.1/dns-query"
           "https://9.9.9.9/dns-query"
+          "https://1.1.1.1/dns-query"
+          "https://doh.opendns.com/dns-query"
         ];
+        fallback_dns = [];
         bootstrap_dns = [
-          "1.1.1.1"
           "9.9.9.9"
+          "1.1.1.1"
+          "208.67.222.222"
         ];
       };
       tls = {
         enabled = true;
         server_name = "dns.icho.wanivy.com";
-        allow_unencrypted_doh = true;
         port_https = 0;
         port_dns_over_tls = 853;
         port_dns_over_quic = 0;
