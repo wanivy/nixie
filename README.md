@@ -20,4 +20,4 @@
 | `packages/clientside/` | shared desktop packages |
 | `packages/serverside/` | shared server packages |
 | `hosts/keys.nix` | public host keys |
-| `secrets.nix` | Agenix secret recipients |
+| `agenix-rules.nix` | Agenix secret recipients |
