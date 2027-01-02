@@ -1,10 +1,13 @@
 let
   keys = import ./hosts/keys.nix;
-  recipients = {
-    icho = [keys.icho keys.yanville];
+  ichoSecret = {
+    publicKeys = with keys; [icho yanville];
+    armor = true;
   };
 in {
-  # --- Icho ---
-  "secrets/icho/mpc-bot-env.age".publicKeys = recipients.icho;
-  "secrets/icho/caddy-cloudflare-env.age".publicKeys = recipients.icho;
+  # --- Icho: Web / Caddy ---
+  "secrets/icho/caddy-cloudflare-env.age" = ichoSecret;
+
+  # --- Icho: Bots / MPC-bot ---
+  "secrets/icho/mpc-bot-env.age" = ichoSecret;
 }
