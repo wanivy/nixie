@@ -13,4 +13,9 @@ in {
 
   # --- Icho: Bots / MPC-bot ---
   "secrets/icho/mpc-bot-env.age" = ichoSecret;
+
+  # --- Icho: Gaming / ArchiSteamFarm ---
+  "secrets/icho/asf-steam-login.age" = ichoSecret;
+  "secrets/icho/asf-steam-password.age" = ichoSecret;
+  "secrets/icho/asf-ipc-password.age" = ichoSecret;
 }

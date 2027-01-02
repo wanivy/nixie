@@ -5,6 +5,7 @@ in {
     ./hardware.nix
     ./networking.nix
     ./modules/adguardhome.nix
+    ./modules/archisteamfarm.nix
     ./modules/beszel.nix
     ./modules/caddy.nix
     ./modules/mpc-bot.nix
