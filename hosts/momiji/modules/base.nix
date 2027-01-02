@@ -19,7 +19,6 @@
     settings = {
       max-jobs = 2;
       cores = 6;
-      auto-optimise-store = true;
 
       trusted-users = ["yanville"];
 
@@ -37,11 +36,6 @@
     };
 
     daemonCPUSchedPolicy = "batch";
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
-    };
   };
 
   systemd.services.nix-daemon.serviceConfig = {
@@ -49,10 +43,6 @@
     IOWeight = 50;
   };
 
-  zramSwap = {
-    enable = true;
-    memoryPercent = 25;
-  };
   services.fstrim.enable = true;
 
   programs = {
