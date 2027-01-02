@@ -10,6 +10,7 @@ in {
     ./modules/mpc-bot.nix
     ./modules/mariadb.nix
     ./modules/postgresql.nix
+    ./modules/rustdesk.nix
   ];
 
   boot.loader = {
