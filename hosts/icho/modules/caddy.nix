@@ -25,6 +25,14 @@
   services.caddy = {
     enable = true;
     openFirewall = true;
+    extraConfig = ''
+      (trusted_only) {
+        @blocked {
+          not remote_ip 46.34.3.253 2a12:bec4:1821:61f::a 127.0.0.1 ::1
+        }
+        respond @blocked 403
+      }
+    '';
     virtualHosts."wanivy.com" = {
       serverAliases = [
         "icho.wanivy.com"
